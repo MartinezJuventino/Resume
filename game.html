@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game — Omar Martinez</title>
+  <meta name="description" content="Play Omar Martinez’s in-browser game from the resume site." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="subpage game-page" id="top">
+  <a class="skip-link" href="#game">Skip to content</a>
+
+  <header class="site-header" id="headerNav">
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="Portfolio.html">Portfolio</a>
+      <a href="game.html" aria-current="page">Game</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.75 6.75h16.5a.75.75 0 0 0 0-1.5H3.75a.75.75 0 0 0 0 1.5Zm0 6h16.5a.75.75 0 0 0 0-1.5H3.75a.75.75 0 0 0 0 1.5Zm0 6h16.5a.75.75 0 0 0 0-1.5H3.75a.75.75 0 0 0 0 1.5Z"/></svg>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <div class="mobile-nav-panel">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="Portfolio.html">Portfolio</a>
+      <a href="game.html" aria-current="page">Game</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <main class="page-main" id="content">
+    <section class="section game-section" id="game">
+      <div class="wrap game-wrap">
+        <div class="game-heading">
+          <span class="game-heading-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6 12h.01M18 12h.01M8.5 8.5h7A4.5 4.5 0 0 1 20 13v1.5a3.5 3.5 0 0 1-3.5 3.5h-.4a2 2 0 0 0-1.6.8l-.5.7a1 1 0 0 1-1.6 0l-.5-.7a2 2 0 0 0-1.6-.8H7.5A3.5 3.5 0 0 1 4 14.5V13a4.5 4.5 0 0 1 4.5-4.5Z"/></svg>
+          </span>
+          <div>
+            <h1>Game</h1>
+            <p class="game-lede">Play in this page. Use fullscreen if you want a larger view.</p>
+          </div>
+          <a class="btn btn-ghost game-open-link" id="game-open-link" href="Game/index.html" hidden>Open game</a>
+        </div>
+
+        <div class="game-stage" data-game-embed>
+          <iframe
+            id="game-frame"
+            title="In-page game"
+            hidden
+            allow="fullscreen; gamepad; autoplay"
+          ></iframe>
+          <div class="game-missing" id="game-missing">
+            <p>
+              Drop the web build into <code>Game/</code> so this page can load
+              <code>Game/index.html</code> here. GitHub rejects files over 100&nbsp;MB,
+              so keep oversized binaries on Git LFS, a compressed web build, or an external host.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="scroll-up" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/></svg>
+    </a>
+    <div class="socials footer-socials">
+      <a href="https://github.com/MartinezJuventino" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+      </a>
+      <a href="mailto:OmarMartinez14@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3.75 6.75h16.5a.75.75 0 0 1 .75.75v9a.75.75 0 0 1-.75.75H3.75a.75.75 0 0 1-.75-.75v-9a.75.75 0 0 1 .75-.75Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="m4 7 8 6 8-6"/></svg>
+      </a>
+    </div>
+    <p class="copyright">© <span id="year"></span>. Omar Martinez</p>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

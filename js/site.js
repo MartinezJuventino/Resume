@@ -324,6 +324,56 @@
     lightboxClose.addEventListener("click", closeLightbox);
   }
 
+  const gameFrame = document.getElementById("game-frame");
+  const gameMissing = document.getElementById("game-missing");
+  const gameOpenLink = document.getElementById("game-open-link");
+  if (gameFrame) {
+    const candidates = ["Game/index.html", "Game/index.htm"];
+
+    function showGame(src) {
+      gameFrame.src = src;
+      gameFrame.hidden = false;
+      if (gameMissing) {
+        gameMissing.hidden = true;
+      }
+      if (gameOpenLink) {
+        gameOpenLink.href = src;
+        gameOpenLink.hidden = false;
+      }
+    }
+
+    function showMissing() {
+      gameFrame.removeAttribute("src");
+      gameFrame.hidden = true;
+      if (gameMissing) {
+        gameMissing.hidden = false;
+      }
+      if (gameOpenLink) {
+        gameOpenLink.hidden = true;
+      }
+    }
+
+    function looksLikeHtml(response) {
+      const type = (response.headers.get("content-type") || "").toLowerCase();
+      return type.includes("text/html") || type.includes("application/xhtml") || type === "";
+    }
+
+    (async function loadGameEmbed() {
+      for (const path of candidates) {
+        try {
+          const response = await fetch(path, { method: "GET", cache: "no-store" });
+          if (response.ok && looksLikeHtml(response)) {
+            showGame(path);
+            return;
+          }
+        } catch (error) {
+          // Try the next candidate, then fall back to a missing-game message.
+        }
+      }
+      showMissing();
+    })();
+  }
+
   const form = document.getElementById("contact-form");
   const note = document.getElementById("form-note");
   if (form) {
