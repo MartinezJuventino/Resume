@@ -499,6 +499,7 @@ body.home .hero-bg {
 body.home,
 body.resume-page,
 body.portfolio-page,
+body.game-page,
 body.contact-page {
   --accent: #3b82f6;
   --accent-strong: #2563eb;
@@ -510,12 +511,14 @@ body.contact-page {
 body.home .site-header,
 body.resume-page .site-header,
 body.portfolio-page .site-header,
+body.game-page .site-header,
 body.contact-page .site-header {
   background: rgb(7 18 34 / 42%);
 }
 
 body.resume-page.subpage .site-header,
 body.portfolio-page.subpage .site-header,
+body.game-page.subpage .site-header,
 body.contact-page.subpage .site-header {
   border-bottom: 0;
 }
@@ -523,6 +526,7 @@ body.contact-page.subpage .site-header {
 body.home .desktop-nav,
 body.resume-page .desktop-nav,
 body.portfolio-page .desktop-nav,
+body.game-page .desktop-nav,
 body.contact-page .desktop-nav {
   gap: 2.4rem;
 }
@@ -533,6 +537,8 @@ body.resume-page .desktop-nav a,
 body.resume-page .mobile-nav a,
 body.portfolio-page .desktop-nav a,
 body.portfolio-page .mobile-nav a,
+body.game-page .desktop-nav a,
+body.game-page .mobile-nav a,
 body.contact-page .desktop-nav a,
 body.contact-page .mobile-nav a {
   font-weight: 500;
@@ -556,6 +562,11 @@ body.portfolio-page .desktop-nav a.active,
 body.portfolio-page .desktop-nav a[aria-current="page"],
 body.portfolio-page .mobile-nav a.active,
 body.portfolio-page .mobile-nav a[aria-current="page"],
+body.game-page .desktop-nav a:hover,
+body.game-page .desktop-nav a.active,
+body.game-page .desktop-nav a[aria-current="page"],
+body.game-page .mobile-nav a.active,
+body.game-page .mobile-nav a[aria-current="page"],
 body.contact-page .desktop-nav a:hover,
 body.contact-page .desktop-nav a.active,
 body.contact-page .desktop-nav a[aria-current="page"],
@@ -570,6 +581,8 @@ body.resume-page .desktop-nav a.active,
 body.resume-page .desktop-nav a[aria-current="page"],
 body.portfolio-page .desktop-nav a.active,
 body.portfolio-page .desktop-nav a[aria-current="page"],
+body.game-page .desktop-nav a.active,
+body.game-page .desktop-nav a[aria-current="page"],
 body.contact-page .desktop-nav a.active,
 body.contact-page .desktop-nav a[aria-current="page"] {
   box-shadow: inset 0 -2px 0 #60a5fa;
@@ -578,6 +591,7 @@ body.contact-page .desktop-nav a[aria-current="page"] {
 body.home .menu-toggle,
 body.resume-page .menu-toggle,
 body.portfolio-page .menu-toggle,
+body.game-page .menu-toggle,
 body.contact-page .menu-toggle {
   background: var(--accent);
 }
@@ -585,6 +599,7 @@ body.contact-page .menu-toggle {
 body.home .mobile-nav,
 body.resume-page .mobile-nav,
 body.portfolio-page .mobile-nav,
+body.game-page .mobile-nav,
 body.contact-page .mobile-nav {
   background: rgb(7 18 34 / 72%);
 }
@@ -592,6 +607,7 @@ body.contact-page .mobile-nav {
 body.home .mobile-nav-panel,
 body.resume-page .mobile-nav-panel,
 body.portfolio-page .mobile-nav-panel,
+body.game-page .mobile-nav-panel,
 body.contact-page .mobile-nav-panel {
   background: #0b1a30;
 }
@@ -748,6 +764,7 @@ body.home .about-facts strong {
 body.home .site-footer,
 body.resume-page .site-footer,
 body.portfolio-page .site-footer,
+body.game-page .site-footer,
 body.contact-page .site-footer {
   background: var(--navy-deep);
 }
@@ -755,6 +772,7 @@ body.contact-page .site-footer {
 body.home .socials a:hover,
 body.resume-page .socials a:hover,
 body.portfolio-page .socials a:hover,
+body.game-page .socials a:hover,
 body.contact-page .socials a:hover {
   color: var(--accent);
 }
@@ -762,6 +780,7 @@ body.contact-page .socials a:hover {
 body.home .copyright,
 body.resume-page .copyright,
 body.portfolio-page .copyright,
+body.game-page .copyright,
 body.contact-page .copyright {
   color: #64748b;
 }
@@ -1869,6 +1888,132 @@ body.portfolio-page .coverflow::before {
 .lightbox-close:focus-visible {
   background: var(--orange);
   outline: none;
+}
+
+/* Game */
+body.game-page {
+  color: #d5deea;
+}
+
+body.game-page .page-main {
+  background:
+    radial-gradient(circle at 28% 18%, rgb(37 99 235 / 22%), transparent 32%),
+    radial-gradient(circle at 78% 72%, rgb(29 78 216 / 16%), transparent 28%),
+    var(--navy-deep);
+}
+
+.game-section {
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.game-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.game-heading-icon {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 0.85rem;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgb(15 32 58 / 70%);
+  border: 1px solid rgb(148 180 220 / 18%);
+  flex: 0 0 auto;
+}
+
+.game-heading-icon svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.game-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.9rem, 4vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.game-lede {
+  margin: 0.2rem 0 0;
+  color: #93a7c2;
+  font-size: 0.95rem;
+}
+
+.game-open-link {
+  margin-left: auto;
+  min-width: 7.4rem;
+  justify-content: center;
+  border-color: rgb(96 165 250 / 45%);
+  color: #e8eef7;
+}
+
+.game-open-link:hover,
+.game-open-link:focus-visible {
+  background: rgb(37 99 235 / 22%);
+}
+
+.game-stage {
+  position: relative;
+  min-height: min(70vh, 46rem);
+  height: calc(100vh - var(--header-h) - 12rem);
+  border-radius: 1.15rem;
+  overflow: hidden;
+  background: rgb(8 20 38 / 82%);
+  border: 1px solid rgb(148 180 220 / 18%);
+  box-shadow: 0 22px 50px rgb(0 0 0 / 38%);
+}
+
+.game-stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #050d18;
+}
+
+.game-open-link[hidden],
+.game-stage iframe[hidden],
+.game-missing[hidden] {
+  display: none !important;
+}
+
+.game-missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: #d7e3f2;
+  text-align: center;
+}
+
+.game-missing p {
+  max-width: 38rem;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.game-missing code {
+  font-size: 0.92em;
+  color: #93c5fd;
+}
+
+@media (max-width: 639px) {
+  .game-stage {
+    height: calc(100vh - var(--header-h) - 10rem);
+    min-height: 22rem;
+  }
+
+  .game-open-link {
+    margin-left: 0;
+  }
 }
 
 /* Contact */
