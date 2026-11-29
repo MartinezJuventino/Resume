@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    touch-action: none;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Custom subtle tactical scrollbars */
+.tactical-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.tactical-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 20, 16, 0.7);
+}
+.tactical-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 140, 110, 0.35);
+  border-radius: 9999px;
+}
+.tactical-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(160, 190, 140, 0.55);
+}
