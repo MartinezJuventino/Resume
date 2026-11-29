@@ -7,6 +7,21 @@
     <title>Iron Corridor — Modern Tactical Tower Defense</title>
     <script type="module" crossorigin src="./assets/index-CZAVJW2m.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DehsjbAf.css">
+    <style>
+      html, body, #root {
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0;
+        overflow: hidden;
+      }
+      /* h-screen/w-screen use the parent viewport in Firefox iframes and clip the 3D view */
+      #root > div {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none;
+        max-height: none;
+      }
+    </style>
   </head>
   <body class="bg-[#0d110e] text-stone-100 overflow-hidden select-none">
     <div id="root"></div>

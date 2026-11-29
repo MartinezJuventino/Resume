@@ -391,7 +391,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="w-screen h-screen flex flex-col bg-[#0d110e] text-stone-100 overflow-hidden">
+    <div className="w-full h-full flex flex-col bg-[#0d110e] text-stone-100 overflow-hidden">
       <RotateLandscapeOverlay />
 
       <TopHudBar

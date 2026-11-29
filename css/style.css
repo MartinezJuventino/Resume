@@ -2088,9 +2088,16 @@ form .btn:focus-visible {
 }
 
 /* Game page — site chrome around the embedded Iron Corridor build */
+html.game-html,
+html:has(body.game-page) {
+  height: 100%;
+}
+
 body.game-page {
   color: #d5deea;
+  height: 100%;
   height: 100dvh;
+  max-height: 100dvh;
   overflow: hidden;
 }
 
@@ -2101,13 +2108,16 @@ body.game-page .site-header {
 }
 
 body.game-page .page-main {
+  position: relative;
   padding-top: 0;
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   background: #0d110e;
 }
 
 .game-frame {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
