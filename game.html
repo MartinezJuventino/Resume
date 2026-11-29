@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game — Omar Martinez</title>
+  <meta name="description" content="Play Iron Corridor, a tactical tower defense game by Omar Martinez." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="subpage game-page" id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header" id="headerNav">
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="Portfolio.html">Portfolio</a>
+      <a href="game.html" aria-current="page">Game</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.75 6.75h16.5a.75.75 0 0 0 0-1.5H3.75a.75.75 0 0 0 0 1.5Zm0 6h16.5a.75.75 0 0 0 0-1.5H3.75a.75.75 0 0 0 0 1.5Zm0 6h16.5a.75.75 0 0 0 0-1.5H3.75a.75.75 0 0 0 0 1.5Z"/></svg>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <div class="mobile-nav-panel">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="Portfolio.html">Portfolio</a>
+      <a href="game.html" aria-current="page">Game</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <main class="page-main" id="content">
+    <iframe
+      class="game-frame"
+      title="Iron Corridor"
+      src="Game/dist/index.html"
+      allow="fullscreen; autoplay; gamepad"
+    ></iframe>
+  </main>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

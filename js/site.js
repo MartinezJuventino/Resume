@@ -324,6 +324,19 @@
     lightboxClose.addEventListener("click", closeLightbox);
   }
 
+  const gameFrame = document.querySelector(".game-frame");
+  if (gameFrame) {
+    const focusGame = () => {
+      try {
+        gameFrame.contentWindow.focus();
+      } catch {
+        gameFrame.focus();
+      }
+    };
+    gameFrame.addEventListener("load", focusGame);
+    gameFrame.addEventListener("pointerdown", focusGame);
+  }
+
   const form = document.getElementById("contact-form");
   const note = document.getElementById("form-note");
   if (form) {

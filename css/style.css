@@ -499,7 +499,8 @@ body.home .hero-bg {
 body.home,
 body.resume-page,
 body.portfolio-page,
-body.contact-page {
+body.contact-page,
+body.game-page {
   --accent: #3b82f6;
   --accent-strong: #2563eb;
   --navy: #071422;
@@ -510,20 +511,23 @@ body.contact-page {
 body.home .site-header,
 body.resume-page .site-header,
 body.portfolio-page .site-header,
-body.contact-page .site-header {
+body.contact-page .site-header,
+body.game-page .site-header {
   background: rgb(7 18 34 / 42%);
 }
 
 body.resume-page.subpage .site-header,
 body.portfolio-page.subpage .site-header,
-body.contact-page.subpage .site-header {
+body.contact-page.subpage .site-header,
+body.game-page.subpage .site-header {
   border-bottom: 0;
 }
 
 body.home .desktop-nav,
 body.resume-page .desktop-nav,
 body.portfolio-page .desktop-nav,
-body.contact-page .desktop-nav {
+body.contact-page .desktop-nav,
+body.game-page .desktop-nav {
   gap: 2.4rem;
 }
 
@@ -534,7 +538,9 @@ body.resume-page .mobile-nav a,
 body.portfolio-page .desktop-nav a,
 body.portfolio-page .mobile-nav a,
 body.contact-page .desktop-nav a,
-body.contact-page .mobile-nav a {
+body.contact-page .mobile-nav a,
+body.game-page .desktop-nav a,
+body.game-page .mobile-nav a {
   font-weight: 500;
   color: rgb(226 232 240 / 82%);
   border-radius: 0;
@@ -560,7 +566,12 @@ body.contact-page .desktop-nav a:hover,
 body.contact-page .desktop-nav a.active,
 body.contact-page .desktop-nav a[aria-current="page"],
 body.contact-page .mobile-nav a.active,
-body.contact-page .mobile-nav a[aria-current="page"] {
+body.contact-page .mobile-nav a[aria-current="page"],
+body.game-page .desktop-nav a:hover,
+body.game-page .desktop-nav a.active,
+body.game-page .desktop-nav a[aria-current="page"],
+body.game-page .mobile-nav a.active,
+body.game-page .mobile-nav a[aria-current="page"] {
   color: #fff;
 }
 
@@ -571,28 +582,33 @@ body.resume-page .desktop-nav a[aria-current="page"],
 body.portfolio-page .desktop-nav a.active,
 body.portfolio-page .desktop-nav a[aria-current="page"],
 body.contact-page .desktop-nav a.active,
-body.contact-page .desktop-nav a[aria-current="page"] {
+body.contact-page .desktop-nav a[aria-current="page"],
+body.game-page .desktop-nav a.active,
+body.game-page .desktop-nav a[aria-current="page"] {
   box-shadow: inset 0 -2px 0 #60a5fa;
 }
 
 body.home .menu-toggle,
 body.resume-page .menu-toggle,
 body.portfolio-page .menu-toggle,
-body.contact-page .menu-toggle {
+body.contact-page .menu-toggle,
+body.game-page .menu-toggle {
   background: var(--accent);
 }
 
 body.home .mobile-nav,
 body.resume-page .mobile-nav,
 body.portfolio-page .mobile-nav,
-body.contact-page .mobile-nav {
+body.contact-page .mobile-nav,
+body.game-page .mobile-nav {
   background: rgb(7 18 34 / 72%);
 }
 
 body.home .mobile-nav-panel,
 body.resume-page .mobile-nav-panel,
 body.portfolio-page .mobile-nav-panel,
-body.contact-page .mobile-nav-panel {
+body.contact-page .mobile-nav-panel,
+body.game-page .mobile-nav-panel {
   background: #0b1a30;
 }
 
@@ -748,21 +764,24 @@ body.home .about-facts strong {
 body.home .site-footer,
 body.resume-page .site-footer,
 body.portfolio-page .site-footer,
-body.contact-page .site-footer {
+body.contact-page .site-footer,
+body.game-page .site-footer {
   background: var(--navy-deep);
 }
 
 body.home .socials a:hover,
 body.resume-page .socials a:hover,
 body.portfolio-page .socials a:hover,
-body.contact-page .socials a:hover {
+body.contact-page .socials a:hover,
+body.game-page .socials a:hover {
   color: var(--accent);
 }
 
 body.home .copyright,
 body.resume-page .copyright,
 body.portfolio-page .copyright,
-body.contact-page .copyright {
+body.contact-page .copyright,
+body.game-page .copyright {
   color: #64748b;
 }
 
@@ -2066,4 +2085,32 @@ form .btn:focus-visible {
     animation: none;
     transition: none;
   }
+}
+
+/* Game page — site chrome around the embedded Iron Corridor build */
+body.game-page {
+  color: #d5deea;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body.game-page .site-header {
+  position: relative;
+  flex-shrink: 0;
+  background: rgb(7 18 34 / 94%);
+}
+
+body.game-page .page-main {
+  padding-top: 0;
+  flex: 1;
+  min-height: 0;
+  background: #0d110e;
+}
+
+.game-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #0d110e;
 }
