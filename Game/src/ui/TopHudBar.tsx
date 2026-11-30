@@ -4,7 +4,6 @@ import {
   CloudRain,
   Crosshair,
   FastForward,
-  Landmark,
   MapPin,
   Pause,
   Play,
@@ -18,6 +17,7 @@ import {
   Wind,
 } from 'lucide-react';
 import { ENEMY_MAP } from '../data/enemies';
+import { PresidentId, presidentPortraitUrl } from '../data/presidents';
 import { WAVES } from '../data/waves';
 import { CameraPreset } from '../game/renderer/Battlefield3DRenderer';
 import { GameHUDState } from '../game/types';
@@ -32,6 +32,7 @@ interface TopHudBarProps {
   onToggleMute: () => void;
   onCycleWeather: () => void;
   onOpenMaps: () => void;
+  presidentId: PresidentId;
   presidentName: string;
   onOpenPresidents: () => void;
   onRestart: () => void;
@@ -48,6 +49,7 @@ export const TopHudBar: React.FC<TopHudBarProps> = ({
   onToggleMute,
   onCycleWeather,
   onOpenMaps,
+  presidentId,
   presidentName,
   onOpenPresidents,
   onRestart,
@@ -91,6 +93,22 @@ export const TopHudBar: React.FC<TopHudBarProps> = ({
             </div>
           </div>
         </div>
+
+        <button
+          onClick={onOpenPresidents}
+          className="flex items-center gap-2 bg-stone-900/90 border border-amber-500/45 rounded px-2 py-0.5 hover:border-amber-400 hover:bg-stone-800 transition cursor-pointer"
+          title="Choose which president stands on the White House roof"
+        >
+          <img
+            src={presidentPortraitUrl(presidentId)}
+            alt=""
+            className="w-7 h-8 object-cover object-top rounded-sm border border-stone-600 shrink-0"
+          />
+          <div className="text-left leading-tight">
+            <div className="text-[9px] text-amber-400/90 uppercase tracking-wider">President</div>
+            <div className="font-bold text-stone-100">{presidentName}</div>
+          </div>
+        </button>
 
         {/* Funds */}
         <div className="flex items-center gap-1.5 bg-stone-900/90 border border-amber-500/35 rounded px-2.5 py-1">
@@ -162,16 +180,6 @@ export const TopHudBar: React.FC<TopHudBarProps> = ({
           <MapPin className="w-3.5 h-3.5 text-amber-400" />
           <span className="hidden md:inline max-w-[110px] truncate">{hud.mapName}</span>
           <span className="md:hidden">MAPS</span>
-        </button>
-
-        <button
-          onClick={onOpenPresidents}
-          className="flex items-center gap-1 px-2 py-1.5 rounded border bg-stone-900 border-stone-700 text-stone-200 hover:border-amber-400/70 hover:bg-stone-800 transition cursor-pointer font-mono text-[11px]"
-          title="Choose which president stands on the White House roof"
-        >
-          <Landmark className="w-3.5 h-3.5 text-amber-400" />
-          <span className="hidden md:inline max-w-[90px] truncate">{presidentName}</span>
-          <span className="md:hidden">POTUS</span>
         </button>
 
         <button

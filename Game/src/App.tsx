@@ -416,6 +416,7 @@ export function App() {
         onToggleMute={handleToggleMute}
         onCycleWeather={() => engineRef.current?.cycleWeather()}
         onOpenMaps={() => setMapModalOpen(true)}
+        presidentId={presidentId}
         presidentName={PRESIDENT_MAP[presidentId].shortName}
         onOpenPresidents={() => setPresidentModalOpen(true)}
         onRestart={handleRestart}
