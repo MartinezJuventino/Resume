@@ -1,13 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { PRESIDENT_MAP, PresidentId } from './data/presidents';
 import { TOWER_LIST } from './data/towers';
 import { soundEngine } from './game/audio/soundEngine';
 import { FIXED_DT, GameEngine } from './game/engine/GameEngine';
 import { Battlefield3DRenderer, CameraPreset } from './game/renderer/Battlefield3DRenderer';
 import { ActiveStrikeId, GameHUDState, GridCoord, MapConfig, TargetingMode, TowerId } from './game/types';
+import { platformStorage } from './platform/storage';
 import { CommandSidebar } from './ui/CommandSidebar';
 import { EndGameModal } from './ui/EndGameModal';
 import { KimNarrator } from './ui/KimNarrator';
 import { MapSelectorModal } from './ui/MapSelectorModal';
+import { PresidentSelectorModal } from './ui/PresidentSelectorModal';
 import { RotateLandscapeOverlay } from './ui/RotateLandscapeOverlay';
 import { StrikeDock } from './ui/StrikeDock';
 import { TopHudBar } from './ui/TopHudBar';
@@ -32,6 +35,8 @@ export function App() {
   const [highlightAirCorridors, setHighlightAirCorridors] = useState(false);
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('tactical');
   const [mapModalOpen, setMapModalOpen] = useState(false);
+  const [presidentModalOpen, setPresidentModalOpen] = useState(false);
+  const [presidentId, setPresidentId] = useState<PresidentId>(() => platformStorage.getPresident());
   const [muted, setMuted] = useState<boolean>(() => soundEngine.isMuted());
 
   // Mutable interaction mirror for 60fps 3D render loop without re-subscribing RAF
@@ -59,6 +64,7 @@ export function App() {
     if (!glCanvas || !stageEl) return;
 
     const renderer3D = new Battlefield3DRenderer(glCanvas);
+    renderer3D.setPresident(platformStorage.getPresident());
     renderer3DRef.current = renderer3D;
 
     const syncSize = () => {
@@ -370,6 +376,12 @@ export function App() {
     engineRef.current?.loadMap(map);
   }, []);
 
+  const handleSelectPresident = useCallback((id: PresidentId) => {
+    platformStorage.setPresident(id);
+    setPresidentId(id);
+    renderer3DRef.current?.setPresident(id);
+  }, []);
+
   const handleToggleMute = useCallback(() => {
     const next = !soundEngine.isMuted();
     soundEngine.setMuted(next);
@@ -404,6 +416,8 @@ export function App() {
         onToggleMute={handleToggleMute}
         onCycleWeather={() => engineRef.current?.cycleWeather()}
         onOpenMaps={() => setMapModalOpen(true)}
+        presidentName={PRESIDENT_MAP[presidentId].shortName}
+        onOpenPresidents={() => setPresidentModalOpen(true)}
         onRestart={handleRestart}
         onAirIntelHover={setHighlightAirCorridors}
       />
@@ -479,6 +493,12 @@ export function App() {
         currentMapId={hud.mapId}
         onSelectMap={handleSelectMap}
         onClose={() => setMapModalOpen(false)}
+      />
+      <PresidentSelectorModal
+        open={presidentModalOpen}
+        currentPresidentId={presidentId}
+        onSelectPresident={handleSelectPresident}
+        onClose={() => setPresidentModalOpen(false)}
       />
     </div>
   );

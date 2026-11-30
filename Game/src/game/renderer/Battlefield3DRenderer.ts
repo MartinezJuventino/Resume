@@ -4,9 +4,11 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ENEMY_MAP } from '../../data/enemies';
+import { DEFAULT_PRESIDENT_ID, PresidentId } from '../../data/presidents';
 import { TOWER_MAP } from '../../data/towers';
 import { GameEngine } from '../engine/GameEngine';
 import { GridCoord, TowerId } from '../types';
+import { applyPresidentLook } from './presidentRig';
 import {
   createEnemy3D,
   createScenery3D,
@@ -110,6 +112,7 @@ export class Battlefield3DRenderer {
   private waterMeshes: THREE.Mesh[] = [];
   private forestGroups: { group: THREE.Group; phase: number }[] = [];
   private whiteHouseRig: WhiteHouse3DRig | null = null;
+  private presidentId: PresidentId = DEFAULT_PRESIDENT_ID;
   private roadChevrons: { mesh: THREE.Mesh; segIdx: number; frac: number }[] = [];
   private turnBeacons: THREE.Mesh[] = [];
   private airCorridorGroup = new THREE.Group();
@@ -313,6 +316,13 @@ export class Battlefield3DRenderer {
   public resetCamera(): void {
     this.zoomLevel = 1.0;
     this.orbitYaw = 0;
+  }
+
+  public setPresident(id: PresidentId): void {
+    this.presidentId = id;
+    if (this.whiteHouseRig) {
+      applyPresidentLook(this.whiteHouseRig, id);
+    }
   }
 
   /**
@@ -626,9 +636,10 @@ export class Battlefield3DRenderer {
       this.turnBeacons.push(redBulb);
     }
 
-    // 7. 3D Architectural White House + Animated 3D President Obama on Roof!
+    // 7. 3D Architectural White House + selectable rooftop president
     const hq = roadWaypoints[roadWaypoints.length - 1];
     this.whiteHouseRig = createWhiteHouse3D();
+    applyPresidentLook(this.whiteHouseRig, this.presidentId);
     this.whiteHouseRig.root.position.set(hq.col + 0.25, 0.0, hq.row + 0.5);
     this.mapGroup.add(this.whiteHouseRig.root);
 

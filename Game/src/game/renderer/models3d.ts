@@ -1489,11 +1489,18 @@ export interface WhiteHouse3DRig {
   roofGunBarrel: THREE.Group;
   roofGunMuzzle: THREE.Mesh;
   launchLight: THREE.PointLight;
+  hairGroup: THREE.Group;
+  headMesh: THREE.Mesh;
+  shirtMesh: THREE.Mesh;
+  tieMesh: THREE.Mesh;
+  suitMeshes: THREE.Mesh[];
+  skinMeshes: THREE.Mesh[];
+  faceMat: THREE.MeshStandardMaterial;
 }
 
 /**
  * Iconic Architectural 3D White House with Georgian Windows, Fluted Portico Columns,
- * Manicured Striped Lawn, Rotating Roof Autocannon, & Animated 3D President Obama!
+ * Manicured Striped Lawn, Rotating Roof Autocannon, & Animated 3D rooftop president.
  */
 export function createWhiteHouse3D(): WhiteHouse3DRig {
   const pbr = getPBRMaterials();
@@ -1625,9 +1632,12 @@ export function createWhiteHouse3D(): WhiteHouse3DRig {
   flagMesh.position.set(0.4, 1.4, -0.28);
   buildingGroup.add(flagMesh);
 
-  // ---- ANIMATED 3D PRESIDENT OBAMA STANDING ON TOP OF THE WHITE HOUSE ROOF ----
+  // ---- ANIMATED 3D PRESIDENT ON THE WHITE HOUSE ROOF (likeness swapped at runtime) ----
   const obamaRoot = new THREE.Group();
   obamaRoot.position.set(0.02, 0.95, 0.08);
+  obamaRoot.scale.setScalar(1.42);
+  // Face southwest so the portrait reads from the default south camera and the west approach road.
+  obamaRoot.rotation.y = Math.PI / 4;
   buildingGroup.add(obamaRoot);
 
   const suitMat = getMat('#1e293b', 0.58, 0.15);
@@ -1643,12 +1653,12 @@ export function createWhiteHouse3D(): WhiteHouse3DRig {
   const torso = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.26, 0.22), suitMat);
   torso.position.y = 0.31;
   obamaRoot.add(torso);
-  const shirt = new THREE.Mesh(new THREE.BoxGeometry(0.158, 0.16, 0.075), getMat('#f8fafc', 0.5, 0.05));
-  shirt.position.set(-0.006, 0.35, 0);
-  obamaRoot.add(shirt);
-  const tie = new THREE.Mesh(new THREE.BoxGeometry(0.165, 0.15, 0.03), getMat('#dc2626', 0.45, 0.1));
-  tie.position.set(-0.01, 0.33, 0);
-  obamaRoot.add(tie);
+  const shirtMesh = new THREE.Mesh(new THREE.BoxGeometry(0.158, 0.16, 0.075), getMat('#f8fafc', 0.5, 0.05));
+  shirtMesh.position.set(-0.006, 0.35, 0);
+  obamaRoot.add(shirtMesh);
+  const tieMesh = new THREE.Mesh(new THREE.BoxGeometry(0.165, 0.15, 0.03), getMat('#dc2626', 0.45, 0.1));
+  tieMesh.position.set(-0.01, 0.33, 0);
+  obamaRoot.add(tieMesh);
   const lapelPin = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.025, 0.03), getMat('#facc15', 0.3, 0.6));
   lapelPin.position.set(-0.08, 0.38, 0.06);
   obamaRoot.add(lapelPin);
@@ -1673,16 +1683,31 @@ export function createWhiteHouse3D(): WhiteHouse3DRig {
   obamaRightArm.add(rHand);
   obamaRoot.add(obamaRightArm);
 
-  // Textured Portrait Head facing battlefield (-X) + Ears
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 14), pbr.obamaFace);
-  head.position.y = 0.55;
-  head.rotation.y = Math.PI; // Aligns face portrait toward -X / camera!
-  obamaRoot.add(head);
-  for (const ez of [-0.11, 0.11]) {
-    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), skinMat);
-    ear.position.set(0, 0.54, ez);
-    obamaRoot.add(ear);
-  }
+  const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 14), skinMat);
+  headMesh.position.y = 0.55;
+  obamaRoot.add(headMesh);
+  const earL = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), skinMat);
+  earL.position.set(0, 0.54, -0.11);
+  obamaRoot.add(earL);
+  const earR = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), skinMat);
+  earR.position.set(0, 0.54, 0.11);
+  obamaRoot.add(earR);
+
+  const faceMat = new THREE.MeshStandardMaterial({
+    map: pbr.obamaFace.map,
+    roughness: 0.55,
+    metalness: 0.04,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
+  const faceMesh = new THREE.Mesh(new THREE.CircleGeometry(0.108, 24), faceMat);
+  faceMesh.position.set(-0.1, 0.555, 0);
+  faceMesh.rotation.y = -Math.PI / 2;
+  obamaRoot.add(faceMesh);
+
+  const hairGroup = new THREE.Group();
+  obamaRoot.add(hairGroup);
 
   const launchLight = new THREE.PointLight('#fb923c', 0, 7);
   launchLight.position.set(0, 1.3, 0);
@@ -1701,6 +1726,13 @@ export function createWhiteHouse3D(): WhiteHouse3DRig {
     roofGunBarrel,
     roofGunMuzzle,
     launchLight,
+    hairGroup,
+    headMesh,
+    shirtMesh,
+    tieMesh,
+    suitMeshes: [torso, lSleeve, rSleeve],
+    skinMeshes: [lHand, rHand, earL, earR],
+    faceMat,
   };
 }
 

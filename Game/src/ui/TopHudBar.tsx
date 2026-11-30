@@ -4,6 +4,7 @@ import {
   CloudRain,
   Crosshair,
   FastForward,
+  Landmark,
   MapPin,
   Pause,
   Play,
@@ -31,6 +32,8 @@ interface TopHudBarProps {
   onToggleMute: () => void;
   onCycleWeather: () => void;
   onOpenMaps: () => void;
+  presidentName: string;
+  onOpenPresidents: () => void;
   onRestart: () => void;
   onAirIntelHover: (hovering: boolean) => void;
 }
@@ -45,6 +48,8 @@ export const TopHudBar: React.FC<TopHudBarProps> = ({
   onToggleMute,
   onCycleWeather,
   onOpenMaps,
+  presidentName,
+  onOpenPresidents,
   onRestart,
   onAirIntelHover,
 }) => {
@@ -157,6 +162,16 @@ export const TopHudBar: React.FC<TopHudBarProps> = ({
           <MapPin className="w-3.5 h-3.5 text-amber-400" />
           <span className="hidden md:inline max-w-[110px] truncate">{hud.mapName}</span>
           <span className="md:hidden">MAPS</span>
+        </button>
+
+        <button
+          onClick={onOpenPresidents}
+          className="flex items-center gap-1 px-2 py-1.5 rounded border bg-stone-900 border-stone-700 text-stone-200 hover:border-amber-400/70 hover:bg-stone-800 transition cursor-pointer font-mono text-[11px]"
+          title="Choose which president stands on the White House roof"
+        >
+          <Landmark className="w-3.5 h-3.5 text-amber-400" />
+          <span className="hidden md:inline max-w-[90px] truncate">{presidentName}</span>
+          <span className="md:hidden">POTUS</span>
         </button>
 
         <button
