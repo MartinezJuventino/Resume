@@ -326,6 +326,19 @@
 
   const gameFrame = document.querySelector(".game-frame");
   if (gameFrame) {
+    const header = document.querySelector(".site-header");
+    const sizeGameFrame = () => {
+      const headerH = header ? header.getBoundingClientRect().height : 0;
+      const viewportH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const nextH = Math.max(240, Math.floor(viewportH - headerH));
+      gameFrame.style.height = `${nextH}px`;
+    };
+    sizeGameFrame();
+    window.addEventListener("resize", sizeGameFrame);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", sizeGameFrame);
+    }
+
     const focusGame = () => {
       try {
         gameFrame.contentWindow.focus();
