@@ -2180,6 +2180,91 @@ body.game-page .page-main {
   background: #0d110e;
 }
 
+.game-picker-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 1rem;
+  background: linear-gradient(180deg, rgb(10 24 44 / 96%), rgb(5 13 24 / 98%));
+  border-top: 1px solid rgb(148 180 220 / 12%);
+  border-bottom: 1px solid rgb(148 180 220 / 18%);
+}
+
+.game-picker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #8ea2b8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.game-picker-label svg {
+  width: 1rem;
+  height: 1rem;
+  color: #60a5fa;
+}
+
+.game-picker-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: rgb(5 13 24 / 85%);
+  border: 1px solid rgb(148 180 220 / 20%);
+}
+
+.game-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.38rem 0.95rem;
+  background: transparent;
+  color: #b7c6d8;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-picker-btn:hover,
+.game-picker-btn:focus-visible {
+  color: #fff;
+  background: rgb(59 130 246 / 18%);
+  outline: none;
+}
+
+.game-picker-btn.is-active {
+  background: var(--accent, #3b82f6);
+  color: #fff;
+  box-shadow: 0 4px 14px rgb(37 99 235 / 42%);
+}
+
+@media (max-width: 639px) {
+  .game-picker-bar {
+    padding: 0.5rem 3.5rem 0.5rem 0.75rem;
+    justify-content: flex-start;
+  }
+
+  .game-picker-label {
+    display: none;
+  }
+
+  .game-picker-btn {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+  }
+}
+
 .game-frame {
   display: block;
   flex: 1 1 0%;

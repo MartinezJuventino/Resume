@@ -327,16 +327,59 @@
   const gameFrame = document.querySelector(".game-frame");
   if (gameFrame) {
     const header = document.querySelector(".site-header");
+    const pickerBar = document.querySelector(".game-picker-bar");
+    const pickerButtons = Array.from(document.querySelectorAll(".game-picker-btn"));
+
     const sizeGameFrame = () => {
       const headerH = header ? header.getBoundingClientRect().height : 0;
+      const pickerH = pickerBar ? pickerBar.getBoundingClientRect().height : 0;
       const viewportH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      const nextH = Math.max(240, Math.floor(viewportH - headerH));
+      const nextH = Math.max(240, Math.floor(viewportH - headerH - pickerH));
       gameFrame.style.height = `${nextH}px`;
     };
     sizeGameFrame();
     window.addEventListener("resize", sizeGameFrame);
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", sizeGameFrame);
+    }
+
+    const selectGame = (button, updateUrl) => {
+      if (!button) {
+        return;
+      }
+      const nextSrc = button.getAttribute("data-src");
+      const nextTitle = button.getAttribute("data-title") || button.textContent.trim();
+      const gameId = button.getAttribute("data-game");
+      pickerButtons.forEach((btn) => {
+        const active = btn === button;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      if (nextSrc && gameFrame.getAttribute("src") !== nextSrc) {
+        gameFrame.setAttribute("src", nextSrc);
+      }
+      if (nextTitle) {
+        gameFrame.setAttribute("title", nextTitle);
+      }
+      if (updateUrl && gameId && window.history && typeof window.history.replaceState === "function") {
+        const url = new URL(window.location.href);
+        url.searchParams.set("game", gameId);
+        window.history.replaceState(null, "", url.toString());
+      }
+      sizeGameFrame();
+    };
+
+    if (pickerButtons.length) {
+      pickerButtons.forEach((button) => {
+        button.addEventListener("click", () => selectGame(button, true));
+      });
+      const requested = new URLSearchParams(window.location.search).get("game");
+      if (requested) {
+        const match = pickerButtons.find((btn) => btn.getAttribute("data-game") === requested);
+        if (match) {
+          selectGame(match, false);
+        }
+      }
     }
 
     const focusGame = () => {

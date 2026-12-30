@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Math Squad 3D · Endless Rush</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="game-root">
+      <div id="canvas-container"></div>
+
+      <!-- Screen-Edge Crimson Damage Vignette -->
+      <div id="damage-vignette" class="damage-vignette"></div>
+
+      <!-- Floating Squad Counter -->
+      <div id="squad-badge" class="squad-badge hidden">3</div>
+
+      <!-- Active Gameplay HUD -->
+      <div id="hud" class="hud hidden">
+        <!-- Top-of-Screen High-Contrast Question Marquee -->
+        <div class="top-question-dock">
+          <div class="math-banner" id="math-banner">
+            <div class="math-top-row">
+              <span class="math-tag" id="math-tag">SOLVE THE GATE</span>
+              <span class="math-reward-pill" id="math-reward">REWARD: +4 TROOPS</span>
+            </div>
+            <div class="math-expression" id="math-expression">6 × 7 = ?</div>
+            <div class="math-choices-row">
+              <span class="choice-chip left" id="chip-left">◀ <b id="choice-left">42</b></span>
+              <span class="choice-chip center hidden" id="chip-center">▲ <b id="choice-center">40</b></span>
+              <span class="choice-chip right" id="chip-right"><b id="choice-right">36</b> ▶</span>
+            </div>
+            <div class="gate-prox-track">
+              <div class="gate-prox-fill" id="gate-prox-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-top">
+          <div class="hud-left">
+            <div class="pill stage-pill" id="stage-label">ENDLESS · URBAN</div>
+            <div class="pill score-pill">
+              <span class="pill-icon">★</span>
+              <span id="score-value">0</span>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <div class="pill weapon-pill" id="weapon-pill">
+              <span class="weapon-lv" id="weapon-lv">LV 1</span>
+              <span class="weapon-name" id="weapon-name">RIFLE</span>
+            </div>
+            <button id="btn-mute" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+            <button id="btn-restart-hud" class="icon-btn" title="Restart" aria-label="Restart">↻</button>
+          </div>
+        </div>
+
+        <!-- Overdrive Streak Indicator -->
+        <div id="overdrive-pill" class="overdrive-pill hidden">⚡ OVERDRIVE 2× SCORE · 6.0s</div>
+
+        <!-- Mid-Run Event Alert Banner (Blackout / Convoy Raid / Math Blitz) -->
+        <div id="event-hud" class="event-hud hidden">
+          <span class="event-label" id="event-label">🔦 BLACKOUT AMBUSH!</span>
+          <span class="event-hint" id="event-hint">SPOTLIGHT ACTIVE · +50% KILL SCORE</span>
+          <span class="event-timer" id="event-timer">10.0s</span>
+        </div>
+
+        <!-- Dedicated Boss Health Bar -->
+        <div class="boss-hud hidden" id="boss-hud">
+          <div class="boss-hud-top">
+            <span class="boss-name" id="boss-name">💀 WARLORD JUGGERNAUT</span>
+            <span class="boss-hp-text" id="boss-hp-text">100 / 100</span>
+          </div>
+          <div class="boss-bar-track">
+            <div class="boss-bar-fill" id="boss-bar-fill"></div>
+          </div>
+          <div class="boss-hint" id="boss-hint">JUMP OVER SEISMIC SHOCKWAVES!</div>
+        </div>
+
+        <!-- Feedback Popup Container -->
+        <div id="feedback-container" class="feedback-container"></div>
+
+        <!-- Bottom-Right Action Buttons: Airstrike + Jump -->
+        <div class="action-buttons">
+          <button id="btn-airstrike" class="airstrike-btn" aria-label="Call Air Support" title="Air Support (E or Right-Click)">
+            <span class="airstrike-fill" id="airstrike-fill"></span>
+            <span class="airstrike-content">
+              <span class="action-icon">✈️</span>
+              <span class="action-label" id="airstrike-label">35%</span>
+            </span>
+          </button>
+
+          <button id="btn-jump" class="jump-btn" aria-label="Jump">
+            <span class="jump-arrow">▲</span>
+            <span class="jump-label">JUMP</span>
+          </button>
+        </div>
+
+        <!-- Bottom Controls Hint -->
+        <div id="controls-hint" class="controls-hint">
+          Move mouse or touch to steer · <b>Left-Click / Space</b> to <b>JUMP</b> · <b>Right-Click / E</b> for <b>AIRSTRIKE</b>
+        </div>
+      </div>
+
+      <!-- Start Menu Overlay (Endless Rush Only!) -->
+      <div id="menu-overlay" class="overlay">
+        <div class="menu-card">
+          <div class="logo-badge">ENDLESS RUSH · 3D MATH SHOOTER</div>
+          <h1 class="game-title">MATH SQUAD</h1>
+          <p class="game-subtitle">
+            Lead your human fireteam across 4 warzone biomes, battle waves &amp; bosses, solve math gates, and claim #1 on the Leaderboard!
+          </p>
+
+          <div class="selector-group">
+            <div class="selector-label">MATH DIFFICULTY</div>
+            <div class="segmented" id="difficulty-selector">
+              <button class="seg-btn" data-value="easy">Easy</button>
+              <button class="seg-btn active" data-value="medium">Medium</button>
+              <button class="seg-btn" data-value="hard">Hard</button>
+              <button class="seg-btn" data-value="expert">Expert</button>
+            </div>
+          </div>
+
+          <div class="selector-group">
+            <div class="selector-label">GRAPHICS QUALITY</div>
+            <div class="segmented" id="quality-selector">
+              <button class="seg-btn active" data-value="high">High (SMAA + Bloom)</button>
+              <button class="seg-btn" data-value="medium">Medium</button>
+              <button class="seg-btn" data-value="low">Low</button>
+            </div>
+          </div>
+
+          <button id="btn-play" class="primary-btn">START ENDLESS RUSH</button>
+
+          <div class="menu-sub-btns">
+            <button id="btn-open-leaderboard" class="leaderboard-open-btn">🏆 LEADERBOARD</button>
+          </div>
+
+          <div class="rules-mini">
+            <span>🖱️ Move Mouse / Touch → Auto-Follow · Left-Click/Space → Jump · E/R-Click → Airstrike</span>
+            <span>✅ 3+ Math Streak → Overdrive 2× · ❌ Wrong Gate → Lose Troops &amp; Weapon Power!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endless Rush Leaderboard Overlay -->
+      <div id="leaderboard-overlay" class="overlay hidden">
+        <div class="menu-card leaderboard-card">
+          <div class="logo-badge">ENDLESS RUSH</div>
+          <h2 class="result-title">🏆 LEADERBOARD</h2>
+
+          <div class="segmented lb-tabs" id="lb-tabs">
+            <button class="seg-btn" data-value="easy">Easy</button>
+            <button class="seg-btn active" data-value="medium">Medium</button>
+            <button class="seg-btn" data-value="hard">Hard</button>
+            <button class="seg-btn" data-value="expert">Expert</button>
+          </div>
+
+          <div class="lb-table-wrap">
+            <div id="lb-list" class="lb-list"></div>
+          </div>
+
+          <button id="btn-close-leaderboard" class="primary-btn lb-close-btn">BACK</button>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay (Endless Rush Score Submission + Mini Leaderboard) -->
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="menu-card result-card">
+          <div class="result-badge gameover-badge" id="gameover-badge">ENDLESS RUSH OVER</div>
+          <h2 class="result-title" id="gameover-title">RECORD YOUR RUN!</h2>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">SCORE</div>
+              <div class="stat-value" id="g-score">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">MATH ACCURACY</div>
+              <div class="stat-value" id="g-accuracy">0%</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">ENEMIES HIT</div>
+              <div class="stat-value" id="g-kills">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">WEAPON</div>
+              <div class="stat-value" id="g-weapon">RIFLE</div>
+            </div>
+          </div>
+
+          <div id="endless-record-section" class="endless-record">
+            <div class="record-header">
+              <span class="record-diff-pill" id="record-diff-pill">ENDLESS · MEDIUM</span>
+              <span class="new-record-badge hidden" id="new-record-badge">🏆 NEW HIGH SCORE!</span>
+            </div>
+
+            <form id="score-submit-form" class="score-form">
+              <label for="player-name-input" class="score-form-label">ENTER YOUR NAME FOR THE LEADERBOARD</label>
+              <div class="score-input-row">
+                <input
+                  id="player-name-input"
+                  type="text"
+                  maxlength="16"
+                  placeholder="Your name..."
+                  autocomplete="off"
+                />
+                <button type="submit" id="btn-save-score" class="save-score-btn">SAVE</button>
+              </div>
+            </form>
+
+            <div id="score-saved-banner" class="score-saved-banner hidden"></div>
+            <div id="gameover-lb-list" class="lb-list lb-mini hidden"></div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-retry" class="primary-btn">REDEPLOY</button>
+            <button id="btn-lb-g" class="secondary-btn">🏆 BOARD</button>
+            <button id="btn-menu-g" class="secondary-btn">MENU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
