@@ -324,24 +324,64 @@
     lightboxClose.addEventListener("click", closeLightbox);
   }
 
-  const gameFrame = document.querySelector(".game-frame");
+  let gameFrame = document.querySelector(".game-frame");
   if (gameFrame) {
     const header = document.querySelector(".site-header");
     const pickerBar = document.querySelector(".game-picker-bar");
     const pickerButtons = Array.from(document.querySelectorAll(".game-picker-btn"));
 
     const sizeGameFrame = () => {
+      if (!gameFrame) {
+        return;
+      }
       const headerH = header ? header.getBoundingClientRect().height : 0;
       const pickerH = pickerBar ? pickerBar.getBoundingClientRect().height : 0;
       const viewportH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
       const nextH = Math.max(240, Math.floor(viewportH - headerH - pickerH));
       gameFrame.style.height = `${nextH}px`;
     };
+
+    const focusGame = () => {
+      if (!gameFrame) {
+        return;
+      }
+      try {
+        gameFrame.contentWindow.focus();
+      } catch {
+        gameFrame.focus();
+      }
+    };
+
+    const bindFrameEvents = (frame) => {
+      frame.addEventListener("load", focusGame);
+      frame.addEventListener("pointerdown", focusGame);
+    };
+
     sizeGameFrame();
+    bindFrameEvents(gameFrame);
     window.addEventListener("resize", sizeGameFrame);
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", sizeGameFrame);
     }
+
+    const mountGameFrame = (src, title) => {
+      const nextFrame = document.createElement("iframe");
+      nextFrame.className = "game-frame";
+      nextFrame.title = title;
+      nextFrame.allow = gameFrame.getAttribute("allow") || "fullscreen; autoplay; gamepad";
+      nextFrame.src = src;
+
+      const oldFrame = gameFrame;
+      try {
+        oldFrame.src = "about:blank";
+      } catch {
+        // Ignore cross-origin unload errors.
+      }
+      oldFrame.replaceWith(nextFrame);
+      gameFrame = nextFrame;
+      bindFrameEvents(gameFrame);
+      sizeGameFrame();
+    };
 
     const selectGame = (button, updateUrl) => {
       if (!button) {
@@ -356,9 +396,8 @@
         btn.setAttribute("aria-pressed", active ? "true" : "false");
       });
       if (nextSrc && gameFrame.getAttribute("src") !== nextSrc) {
-        gameFrame.setAttribute("src", nextSrc);
-      }
-      if (nextTitle) {
+        mountGameFrame(nextSrc, nextTitle);
+      } else if (nextTitle) {
         gameFrame.setAttribute("title", nextTitle);
       }
       if (updateUrl && gameId && window.history && typeof window.history.replaceState === "function") {
@@ -381,16 +420,6 @@
         }
       }
     }
-
-    const focusGame = () => {
-      try {
-        gameFrame.contentWindow.focus();
-      } catch {
-        gameFrame.focus();
-      }
-    };
-    gameFrame.addEventListener("load", focusGame);
-    gameFrame.addEventListener("pointerdown", focusGame);
   }
 
   const form = document.getElementById("contact-form");
